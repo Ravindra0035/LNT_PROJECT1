@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landmarks | Mumbai Unveiled</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #002347; 
+            --accent: #d4af37;  
+            --text-main: #1a1a1a;
+            --bg-soft: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        .navbar {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--primary) !important;
+            font-weight: 900;
+        }
+        .nav-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary) !important;
+        }
+
+        .landmarks-hero {
+            padding: 140px 0 60px;
+            background: var(--bg-soft);
+            text-align: center;
+        }
+        .landmarks-hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); color: var(--primary); }
+        .label-accent {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .landmark-card {
+            position: relative;
+            margin-bottom: 30px;
+            overflow: hidden;
+            background: #000;
+            border-radius: 4px;
+            aspect-ratio: 4/5; 
+        }
+
+        @media (min-width: 768px) {
+            .landmark-card { aspect-ratio: auto; height: 600px; }
+        }
+
+        .landmark-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .landmark-content {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 30px;
+            color: #fff;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95) 80%);
+            transform: translateY(60px);
+            transition: 0.5s ease-out;
+        }
+
+        .landmark-card:hover .landmark-content,
+        .landmark-card:active .landmark-content { 
+            transform: translateY(0);
+        }
+
+        .landmark-card:hover img {
+            transform: scale(1.1);
+            opacity: 0.4;
+        }
+
+        .quick-info {
+            font-size: 0.75rem;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 15px;
+            opacity: 0;
+            transition: 0.5s;
+        }
+        .landmark-card:hover .quick-info { opacity: 1; }
+
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .info-label { color: var(--accent); font-weight: 700; text-transform: uppercase; }
+
+        footer { background: #0a0a0a; color: #777; padding: 60px 0 30px; margin-top: 50px; }
+        .f-brand { font-family: 'Playfair Display'; color: #fff; letter-spacing: 2px; }
+
+        @media (max-width: 768px) {
+            .landmark-content { transform: translateY(0); padding: 20px; }
+            .quick-info { opacity: 1; } 
+            .landmark-card img { opacity: 0.5; }
+            .section-padding { padding: 40px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MUMBAI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="font-size: 0.8rem;"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vdv1.html">Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV2.HTML">Landmarks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV3.HTML">Gastronomy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV4.HTML">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="landmarks-hero">
+        <div class="container">
+            <span class="label-accent">The Catalog</span>
+            <h1>Iconic Landmarks</h1>
+            <p class="text-muted mt-3 mx-auto px-3" style="max-width: 650px;">A detailed architectural and historical guide to the monuments that anchor the spirit of the Maximum City.</p>
+        </div>
+    </header>
+
+    <section class="container section-padding">
+        <div class="row g-4">
+            
+            <div class="col-lg-6">
+                <div class="landmark-card">
+                    <img src="https://s7ap1.scene7.com/is/image/incredibleindia/gateway-of-india-mumbai-maharashtra-2-attr-hero?qlt=82&ts=1742162842869" alt="Gateway of India">
+                    <div class="landmark-content">
+                        <span class="label-accent" style="font-size: 0.6rem;">Indo-Saracenic Revival</span>
+                        <h3>Gateway of India</h3>
+                        <p class="small opacity-75">Constructed to honor the visit of King George V in 1911, it later served as the ceremonial exit for the last British troops (Somerset Light Infantry) in 1948.</p>
+                        
+                        <div class="quick-info">
+                            <div class="info-row"><span class="info-label">Architect</span><span>George Wittet</span></div>
+                            <div class="info-row"><span class="info-label">Completed</span><span>1924</span></div>
+                            <div class="info-row"><span class="info-label">Material</span><span>Yellow Basalt & Concrete</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="landmark-card">
+                    <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=1000" alt="CSMT Station">
+                    <div class="landmark-content">
+                        <span class="label-accent" style="font-size: 0.6rem;">UNESCO World Heritage</span>
+                        <h3>Victoria Terminus (CSMT)</h3>
+                        <p class="small opacity-75">A masterpiece of Victorian Gothic Revival architecture blended with traditional Indian palace motifs. It remains one of the busiest railway stations in the world.</p>
+                        
+                        <div class="quick-info">
+                            <div class="info-row"><span class="info-label">Architect</span><span>F.W. Stevens</span></div>
+                            <div class="info-row"><span class="info-label">Style</span><span>Italian Gothic / Indian</span></div>
+                            <div class="info-row"><span class="info-label">Opened</span><span>1888</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="landmark-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Marine_Drive_Skyline.jpg" alt="Marine Drive">
+                    <div class="landmark-content">
+                        <span class="label-accent" style="font-size: 0.6rem;">Art Deco District</span>
+                        <h3>Marine Drive</h3>
+                        <p class="small opacity-75">Known as the Queen's Necklace, this area boasts the world's second-largest collection of Art Deco buildings after Miami.</p>
+                        
+                        <div class="quick-info">
+                            <div class="info-row"><span class="info-label">Length</span><span>3.6 Kilometers</span></div>
+                            <div class="info-row"><span class="info-label">Nickname</span><span>Queen's Necklace</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="landmark-card">
+                    <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?q=80&w=1200" alt="Sea Link">
+                    <div class="landmark-content">
+                        <span class="label-accent" style="font-size: 0.6rem;">Modern Engineering</span>
+                        <h3>Bandra-Worli Sea Link</h3>
+                        <p class="small opacity-75">The Rajiv Gandhi Sea Link is a cable-stayed bridge that reduced travel time between Bandra and Worli from 45 minutes to just 7 minutes.</p>
+                        
+                        <div class="quick-info">
+                            <div class="info-row"><span class="info-label">Total Length</span><span>5.6 km</span></div>
+                            <div class="info-row"><span class="info-label">Steel Wire Used</span><span>Equivalent to Earth's Circumference</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-12">
+                <div class="landmark-card" style="height: 500px;">
+                    <img src="https://vajiramandravi.com/current-affairs/wp-content/uploads/2025/04/elephanta_caves.jpg" alt="Elephanta">
+                    <div class="landmark-content">
+                        <span class="label-accent" style="font-size: 0.6rem;">Ancient Rock-Cut Architecture</span>
+                        <h3>Elephanta Caves (Gharapuri)</h3>
+                        <p class="small opacity-75">Located on Elephanta Island, these 5th-century caves house massive rock-cut sculptures, the most famous being the 20ft 'Trimurti' Shiva.</p>
+                        
+                        <div class="quick-info">
+                            <div class="info-row"><span class="info-label">Dynasty</span><span>Kalachuris / Konkan Mauryas</span></div>
+                            <div class="info-row"><span class="info-label">Status</span><span>UNESCO World Heritage Site</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <h4 class="f-brand">MUMBAI</h4>
+            <p class="small mt-2">Historical data curated for the Incredible India Project 2026.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

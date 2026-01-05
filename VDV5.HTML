@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dining Guide | Mumbai Unveiled</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #002347; 
+            --accent: #d4af37;  
+            --text-main: #1a1a1a;
+            --bg-soft: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        .navbar {
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            color: var(--primary) !important;
+            font-weight: 900;
+        }
+        .nav-link {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary) !important;
+            margin: 0 15px;
+        }
+        .page-header {
+            padding: 160px 0 80px;
+            background: var(--bg-soft);
+            text-align: center;
+        }
+        .page-header h1 { font-size: clamp(3rem, 8vw, 5rem); color: var(--primary); }
+        .label-accent {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .section-padding { padding: 80px 0; }
+        
+        .res-card {
+            margin-bottom: 60px;
+            transition: all 0.4s ease;
+        }
+        .img-wrapper {
+            overflow: hidden;
+            height: 450px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        .res-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .res-card:hover img { transform: scale(1.05); }
+
+        .res-location {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .res-title { font-size: 2.2rem; color: var(--primary); margin-bottom: 15px; }
+        .res-cuisine { font-weight: 600; color: #444; margin-bottom: 10px; }
+        .res-desc { color: #666; font-size: 0.95rem; }
+
+        footer { background: #0a0a0a; color: #777; padding: 80px 0 40px; }
+
+        @media (max-width: 768px) {
+            .page-header { padding: 120px 0 50px; }
+            .res-title { font-size: 1.8rem; }
+            .img-wrapper { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MUMBAI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="font-size: 0.8rem;"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vdv1.html">Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV2.HTML">Landmarks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV3.HTML">Gastronomy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV4.HTML">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <span class="label-accent">The Dining List</span>
+            <h1>Legendary Institutions</h1>
+        </div>
+    </header>
+
+    <section class="container section-padding">
+        <div class="row">
+            
+            <div class="col-lg-6 res-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1000" alt="Cafe Madras">
+                </div>
+                <span class="res-location">Matunga East</span>
+                <h2 class="res-title">Cafe Madras</h2>
+                <p class="res-cuisine">Authentic South Indian & Udupi Cuisine</p>
+                <p class="res-desc">A cornerstone of Mumbai's South Indian community since 1940. Famous for its strict adherence to tradition, served in a no-frills, high-efficiency environment. **Signature:** Tushar Filter Coffee and Ghee Podi Idli.</p>
+            </div>
+
+            <div class="col-lg-6 res-card">
+                <div class="img-wrapper">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/1e/f8/14/i-was-just-overwhelm.jpg?w=900&h=500&s=1" alt="Kyani">
+                </div>
+                <span class="res-location">Marine Lines</span>
+                <h2 class="res-title">Kyani & Co.</h2>
+                <p class="res-cuisine">Heritage Irani Cafe & Bakery</p>
+                <p class="res-desc">One of the oldest surviving Irani cafes in the city, with high ceilings and checkered tablecloths that transport you to the 19th century. **Signature:** Bun Maska, Parsi Chai, and Mutton Dhansak.</p>
+            </div>
+
+            <div class="col-lg-6 res-card">
+                <div class="img-wrapper">
+                    <img src="https://www.hindustantimes.com/ht-img/img/2023/09/13/1600x900/Bademiya-is-the-third-restaurant-that-FDA-has-issu_1694631044960.jpg" alt="Bademiya">
+                </div>
+                <span class="res-location">Colaba</span>
+                <h2 class="res-title">Bademiya</h2>
+                <p class="res-cuisine">Mughlai Grills & Street Food</p>
+                <p class="res-desc">Starting as a small makeshift counter in 1946, it has become a late-night pilgrimage site for kebab lovers across the globe. **Signature:** Mutton Seekh Kebab and Rumali Roti.</p>
+            </div>
+
+            <div class="col-lg-6 res-card">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000" alt="Trishna">
+                </div>
+                <span class="res-location">Fort</span>
+                <h2 class="res-title">Trishna</h2>
+                <p class="res-cuisine">Coastal Mangalorean Seafood</p>
+                <p class="res-desc">Hidden in the narrow lanes of Kala Ghoda, this restaurant is world-renowned for bringing coastal Mangalorean flavors to the mainstream. **Signature:** Butter Pepper Garlic Crab.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <h4 style="font-family: 'Playfair Display'; color: #fff; letter-spacing: 2px;">MUMBAI</h4>
+            <p class="small mt-3">A part of the Incredible India Project | 2026</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

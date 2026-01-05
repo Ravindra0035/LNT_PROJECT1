@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastronomy | Mumbai Unveiled</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #002347; 
+            --accent: #d4af37;  
+            --text-main: #1a1a1a;
+            --bg-soft: #fcf8f2; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        .navbar {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--primary) !important;
+            font-weight: 900;
+        }
+        .nav-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary) !important;
+        }
+
+        .food-hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: #fff;
+        }
+        .food-hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+        .label-accent {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .food-section { padding: 80px 0; }
+        .food-img-card {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .dish-card {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .dish-header { display: flex; justify-content: space-between; align-items: baseline; }
+        .dish-title { font-size: 1.3rem; color: var(--primary); margin-bottom: 5px; }
+        .dish-price { color: var(--accent); font-weight: 700; font-family: 'Playfair Display'; }
+        .dish-desc { font-size: 0.85rem; color: #666; font-style: italic; }
+
+        .street-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            height: 350px;
+            margin-bottom: 20px;
+        }
+        .street-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s;
+        }
+        .street-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #fff;
+        }
+        .street-item:hover img { transform: scale(1.1); }
+
+        .cultural-note {
+            background: var(--bg-soft);
+            border-left: 5px solid var(--accent);
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        footer { background: #0a0a0a; color: #777; padding: 60px 0 30px; }
+
+        @media (max-width: 768px) {
+            .food-hero { padding: 120px 0 60px; }
+            .food-section { padding: 40px 0; }
+            .dish-title { font-size: 1.1rem; }
+            .cuisine-text { text-align: center; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MUMBAI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="font-size: 0.8rem;"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vdv1.html">Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV2.HTML">Landmarks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV3.HTML">Gastronomy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV4.HTML">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="food-hero">
+        <div class="container">
+            <span class="label-accent">The Melting Pot</span>
+            <h1>A Culinary Odyssey</h1>
+            <p class="mt-3 opacity-75">From the spice-laden coasts to the legacy of Irani cafes.</p>
+        </div>
+    </header>
+
+    <section class="container food-section">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="street-item">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-xy9Fl_49vfHGjYqyRiZrRNRI5eGZyk6kWQ&s" alt="Vada Pav">
+                            <div class="street-overlay">
+                                <h3>Vada Pav</h3>
+                                <p class="small">The Indian Burger</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="street-item">
+                            <img src="https://www.cookwithmanali.com/wp-content/uploads/2018/05/Best-Pav-Bhaji-Recipe-500x375.jpg" alt="Pav Bhaji">
+                            <div class="street-overlay">
+                                <h3>Pav Bhaji</h3>
+                                <p class="small">Butter-laden Bliss</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 offset-lg-1 cuisine-text">
+                <span class="label-accent">Street Culture</span>
+                <h2 class="mb-4">The Lifeline on a Plate</h2>
+                <p>Street food in Mumbai is not just a snack; it's a survival mechanism. **Vada Pav**, originally created by Ashok Vaidya in 1966 outside Dadar Station, was a cheap, portable meal for the city's mill workers. Today, it is a cultural icon that transcends class.</p>
+                <p class="text-muted small">**UPSC Note:** Street food vendors in Mumbai are part of the massive informal economy, which contributes significantly to the city's urban resilience and food security.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light food-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="label-accent">The Heritage Menu</span>
+                <h2>Iconic Flavors</h2>
+            </div>
+            
+            <div class="row g-5">
+                <div class="col-md-6">
+                    <div class="cultural-note">
+                        <h3 class="mb-3">The Irani Cafe Legacy</h3>
+                        <div class="dish-card">
+                            <div class="dish-header">
+                                <span class="dish-title">Bun Maska & Chai</span>
+                                <span class="dish-price">₹40</span>
+                            </div>
+                            <p class="dish-desc">The classic breakfast of champions. Best enjoyed at Kyani & Co. or Britannia.</p>
+                        </div>
+                        <div class="dish-card">
+                            <div class="dish-header">
+                                <span class="dish-title">Berry Pulao</span>
+                                <span class="dish-price">₹450</span>
+                            </div>
+                            <p class="dish-desc">Zereshk berries from Iran mixed with fragrant basmati and succulent meat.</p>
+                        </div>
+                        <p class="small mt-4">**History:** Established by Zoroastrian Persian immigrants in the 19th century, these cafes were the first inclusive spaces where people of all castes and religions sat together.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="cultural-note">
+                        <h3 class="mb-3">Malvani Coastal Sea</h3>
+                        <div class="dish-card">
+                            <div class="dish-header">
+                                <span class="dish-title">Sol Kadhi</span>
+                                <span class="dish-price">₹60</span>
+                            </div>
+                            <p class="dish-desc">A refreshing pink drink made from Kokum and coconut milk with a hint of garlic.</p>
+                        </div>
+                        <div class="dish-card">
+                            <div class="dish-header">
+                                <span class="dish-title">Tisriya Masala</span>
+                                <span class="dish-price">₹380</span>
+                            </div>
+                            <p class="dish-desc">Clams cooked in a thick, spicy coconut gravy—a staple of the Koli community.</p>
+                        </div>
+                        <p class="small mt-4">**Geography:** The Konkan coast influences Mumbai's use of Kokum (Garcinia indica) as a souring agent rather than tamarind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container food-section">
+        <div class="row g-0 align-items-center">
+            <div class="col-lg-7">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200" class="food-img-card" alt="Fine Dining">
+            </div>
+            <div class="col-lg-5 p-lg-5 cuisine-text">
+                <span class="label-accent">Global Hub</span>
+                <h2 class="mb-4">From Coast to <br> Michelin Stars</h2>
+                <p>Mumbai's fine dining scene is where local ingredients meet global techniques. Restaurants like *Trishna* and *Gajalee* have made the **Butter Pepper Garlic Crab** a worldwide legend, while modern bistros in Bandra and BKC redefine Indian flavors for a global palate.</p>
+                <div class="mt-4">
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <p class="small italic">"One cannot think well, love well, sleep well, if one has not dined well in Mumbai."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <h4 class="f-brand" style="font-family: 'Playfair Display'; color: #fff; letter-spacing: 2px;">MUMBAI</h4>
+            <p class="small mt-2">© 2026 Mumbai Tourism | Flavors of Incredible India</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

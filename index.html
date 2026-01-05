@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai Unveiled | The City of Dreams</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #002347; 
+            --accent: #d4af37;
+            --text-main: #1a1a1a;
+            --text-light: #6c757d;
+            --bg-soft: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            scroll-behavior: smooth; 
+            overflow-x: hidden; 
+        }
+
+        h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes letterSpacing {
+            from { letter-spacing: 0px; opacity: 0; }
+            to { letter-spacing: 10px; opacity: 0.9; }
+        }
+
+        .animate-title { animation: fadeInUp 1s ease-out forwards; }
+        .animate-subtitle { animation: letterSpacing 1.5s ease-out forwards; }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+
+        .navbar {
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        .navbar-brand {
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: var(--primary) !important;
+            font-weight: 900;
+        }
+        .nav-link {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary) !important;
+            margin: 0 12px;
+            transition: 0.3s;
+        }
+        .nav-link:hover { color: var(--accent) !important; }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,35,71,0.3), rgba(0,35,71,0.5)), 
+                        url('https://images.unsplash.com/photo-1570160897040-30430aac2218?q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .hero h1 { 
+            font-size: clamp(4rem, 12vw, 9rem); 
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            font-weight: 900;
+        }
+        .hero p { 
+            font-size: 1.1rem; 
+            text-transform: uppercase; 
+            font-weight: 300;
+        }
+
+        .facts-bar {
+            background: var(--primary);
+            color: #fff;
+            padding: 50px 0;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .fact-item h4 { color: var(--accent); font-size: 2rem; margin-bottom: 5px; font-weight: 700; }
+        .fact-item p { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin: 0; opacity: 0.7; }
+
+        .section-padding { padding: 120px 0; }
+        .section-title h2 { font-size: 3.5rem; position: relative; display: inline-block; margin-bottom: 30px; line-height: 1.1; }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .unveiled-card {
+            background: #fff;
+            border: none;
+            border-radius: 0;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .card-img-wrapper {
+            overflow: hidden;
+            height: 450px;
+            position: relative;
+        }
+        .unveiled-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .unveiled-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .unveiled-card:hover img { transform: scale(1.08); }
+
+        .card-label {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .cuisine-split { background: var(--bg-soft); overflow: hidden; }
+        .cuisine-text { padding: 100px; }
+        .btn-unveiled {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 0;
+            padding: 18px 45px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            border: 1px solid var(--primary);
+            margin-top: 20px;
+        }
+        .btn-unveiled:hover { background: transparent; color: var(--primary); }
+
+        footer { background: #0a0a0a; color: #777; padding: 100px 0 40px; }
+        footer h4 { color: #fff; font-size: 1rem; margin-bottom: 30px; letter-spacing: 2px; text-transform: uppercase; }
+        .footer-link { color: #777; text-decoration: none; display: block; margin-bottom: 15px; font-size: 0.9rem; transition: 0.3s; }
+        .footer-link:hover { color: var(--accent); padding-left: 5px; }
+
+        @media (max-width: 991px) {
+            .cuisine-text { padding: 60px 30px; }
+            .section-title h2 { font-size: 2.8rem; }
+        }
+        @media (max-width: 768px) {
+            .facts-bar { margin-top: 0; }
+            .hero h1 { font-size: 4.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#home">MUMBAI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vdv1.html">Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV2.HTML">Landmarks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV3.HTML">Gastronomy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV4.HTML">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <p class="animate-subtitle">Welcome to the City of Dreams</p>
+            <h1 class="animate-title">MUMBAI</h1>
+        </div>
+    </section>
+
+    <section class="facts-bar container text-center reveal">
+        <div class="row g-4">
+            <div class="col-6 col-md-3 fact-item">
+                <h4>07</h4>
+                <p>Original Islands</p>
+            </div>
+            <div class="col-6 col-md-3 fact-item">
+                <h4>18M+</h4>
+                <p>Global Citizens</p>
+            </div>
+            <div class="col-6 col-md-3 fact-item">
+                <h4>6.1%</h4>
+                <p>India's GDP</p>
+            </div>
+            <div class="col-6 col-md-3 fact-item">
+                <h4>24/7</h4>
+                <p>High Octane Spirit</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container section-padding">
+        <div class="row align-items-center">
+            <div class="col-lg-5 reveal">
+                <div class="section-title">
+                    <span class="card-label">The Evolution</span>
+                    <h2>A Walk Through <br> Maximum City</h2>
+                </div>
+            </div>
+            <div class="col-lg-7 reveal delay-1">
+                <p class="lead fw-light text-secondary mb-4">Originally an archipelago of seven islands, Mumbai was transformed by the Hornby Vellard reclamation project into a singular, sprawling metropolis.</p>
+                <p class="text-muted">Today, it stands as the financial powerhouse and the cultural heartbeat of India. It is a city where Victorian Gothic architecture overlooks bustling bazaars, creating a visual symphony of the old and new world that is truly unique to the Indian subcontinent.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="landmarks" class="bg-light section-padding">
+        <div class="container">
+            <div class="section-title mb-5 reveal">
+                <span class="card-label">Curated Guide</span>
+                <h2>Iconic Destinations</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 reveal">
+                    <div class="unveiled-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/gateway-of-india-mumbai-maharashtra-2-attr-hero?qlt=82&ts=1742162842869" alt="Gateway of India">
+                        </div>
+                        <div class="py-4">
+                            <span class="card-label">Heritage</span>
+                            <h3 class="h4">Gateway of India</h3>
+                            <p class="text-muted small">A monumental arch standing tall on the waterfront, symbolizing the city's role as the entrance to India.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal delay-1">
+                    <div class="unveiled-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?q=80&w=800" alt="Marine Drive">
+                        </div>
+                        <div class="py-4">
+                            <span class="card-label">Lifestyle</span>
+                            <h3 class="h4">Marine Drive</h3>
+                            <p class="text-muted small">The Queen's Necklace—a sweeping coastal curve that defines the Mumbai skyline at night.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal delay-2">
+                    <div class="unveiled-card">
+                        <div class="card-img-wrapper">
+                            <img src="https://vajiramandravi.com/current-affairs/wp-content/uploads/2025/04/elephanta_caves.jpg" alt="Elephanta Caves">
+                        </div>
+                        <div class="py-4">
+                            <span class="card-label">Culture</span>
+                            <h3 class="h4">Elephanta Caves</h3>
+                            <p class="text-muted small">Ancient rock-cut temples dedicated to Lord Shiva, hidden on a serene island in the Mumbai harbor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cuisine" class="cuisine-split">
+        <div class="row g-0">
+            <div class="col-lg-6 reveal">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1200" class="img-fluid w-100" style="height: 100%; min-height: 600px; object-fit: cover;" alt="Mumbai Street Food">
+            </div>
+            <div class="col-lg-6 cuisine-text d-flex align-items-center reveal delay-1">
+                <div>
+                    <span class="card-label">Mumbai Gastronomy</span>
+                    <h2 class="mb-4">Taste the Chaos <br> & The Culture</h2>
+                    <p class="text-secondary mb-4">From the humble Vada Pav at a street corner to the aristocratic Irani cafes of South Mumbai, the food here is a melting pot of global influences. Experience the spicy coastal flavors and the legendary culinary secrets of the city.</p>
+                    <a href="VDV5.HTML"><button class="btn btn-unveiled">Explore Food Map</button></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 mb-5 reveal">
+                    <h4 class="brand-font" style="font-size: 1.5rem; letter-spacing: 2px;">MUMBAI</h4>
+                    <p class="small pe-md-5">The definitive guide to India's most vibrant metropolis. Curating heritage, modern lifestyle, and local secrets for the modern traveler.</p>
+                    <div class="d-flex gap-4 mt-4">
+                        <a href="https://www.instagram.com/mymumbai/?hl=en" class="text-white opacity-50"><i class="fa-brands fa-instagram fa-lg"></i></a>
+                        <a href="https://www.facebook.com/OfficialMumbaiPage/" class="text-white opacity-50"><i class="fa-brands fa-facebook fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4 reveal delay-1">
+                    <h4>GUIDE</h4>
+                    <a href="vdv1.html" class="footer-link">Our Story</a>
+                    <a href="VDV2.HTML" class="footer-link">Landmarks</a>
+                    <a href="VDV3.HTML" class="footer-link">Gastronomy</a>
+                </div>
+                <div class="col-md-2 mb-4 reveal delay-2">
+                    <h4>RESOURCES</h4>
+                    <a href="VDV6.HTML" class="footer-link">Transit Map</a>
+                    <a href="https://mumbaipolice.gov.in/Safety_tips" class="footer-link">Safety Info</a>
+                    <a href="#" class="footer-link">Bookings</a>
+                </div>
+                <div class="col-md-3 reveal delay-3">
+                    <h4>NEWSLETTER</h4>
+                    <p class="small mb-3">Get the latest city secrets.</p>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white rounded-0" placeholder="Email">
+                        <button class="btn btn-outline-light rounded-0">JOIN</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 pt-4 border-top border-secondary text-center">
+                <p class="small">© 2026 Mumbai Project | Incredible India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, {
+            threshold: 0.1 
+        });
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            revealObserver.observe(element);
+        });
+    </script>
+</body>
+</html>

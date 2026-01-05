@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transit Guide | Mumbai Unveiled</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #002347; 
+            --accent: #d4af37;  
+            --text-main: #1a1a1a;
+            --bg-soft: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        .navbar {
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            color: var(--primary) !important;
+            font-weight: 900;
+        }
+        .nav-link {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary) !important;
+            margin: 0 15px;
+        }
+        .page-header {
+            padding: 160px 0 80px;
+            background: var(--bg-soft);
+            text-align: center;
+        }
+        .page-header h1 { font-size: clamp(3rem, 8vw, 5rem); color: var(--primary); }
+        .label-accent {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .section-padding { padding: 80px 0; }
+        
+        .transit-card {
+            margin-bottom: 60px;
+        }
+        .img-wrapper {
+            overflow: hidden;
+            height: 400px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            background: #eee;
+        }
+        .transit-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .transit-card:hover img { transform: scale(1.05); }
+
+        .transit-cat {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .transit-title { font-size: 2.2rem; color: var(--primary); margin-bottom: 15px; }
+        .transit-meta { font-weight: 600; color: #444; margin-bottom: 10px; }
+        .transit-desc { color: #666; font-size: 0.95rem; }
+
+        footer { background: #0a0a0a; color: #777; padding: 80px 0 40px; }
+
+        @media (max-width: 768px) {
+            .img-wrapper { height: 300px; }
+            .transit-title { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MUMBAI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="font-size: 0.8rem;"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vdv1.html">Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV2.HTML">Landmarks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV3.HTML">Gastronomy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV4.HTML">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <span class="label-accent">The Network</span>
+            <h1>Navigating the Lifeline</h1>
+        </div>
+    </header>
+
+    <section class="container section-padding">
+        
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="img-wrapper" style="height: 600px;">
+                    
+                    <img src="https://metrorailnews.in/wp-content/uploads/2024/04/Untitled-design-7.png" alt="Mumbai Local Train Map Perspective">
+                </div>
+                <p class="text-center text-muted italic small mt-2">A conceptual overview of Mumbai's intricate rail and road connectivity.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            
+            <div class="col-lg-6 transit-card">
+                <div class="img-wrapper">
+                    <img src="https://images.travelandleisureasia.com/wp-content/uploads/sites/2/2020/06/Feature-image-Local-Trains.jpg" alt="Mumbai Local Train">
+                </div>
+                <span class="transit-cat">The Rail Backbone</span>
+                <h2 class="transit-title">Mumbai Suburban Railway</h2>
+                <p class="transit-meta">Lines: Western, Central, & Harbour</p>
+                <p class="transit-desc">The primary mode of transport for over 7.5 million daily commuters. Divided into three major lines, the "Local" is the pulse of the city, connecting the farthest suburbs to the historic South Mumbai core.</p>
+            </div>
+
+            <div class="col-lg-6 transit-card">
+                <div class="img-wrapper">
+                    <img src="https://metrorailnews.in/wp-content/uploads/2025/09/Navi-Mumbai-India-Nov-17-2023-Commuters-board_1706813191667.webp" alt="Mumbai Metro">
+                </div>
+                <span class="transit-cat">Modern Connectivity</span>
+                <h2 class="transit-title">Mumbai Metro</h2>
+                <p class="transit-meta">Rapid Transit Expansion</p>
+                <p class="transit-desc">The modern face of Mumbai transit. With the expansion of Lines 2A, 7, and the fully underground Line 3, the Metro provides an air-conditioned, high-speed alternative to the traditional rail network.</p>
+            </div>
+
+            <div class="col-lg-6 transit-card">
+                <div class="img-wrapper">
+                    <img src="https://images.hindustantimes.com/auto/img/2023/02/14/600x338/Mumbai_double-decker_electric_bus_Switch_Mobility_1676349768087_1676349768232_1676349768232.jpg" alt="BEST Bus">
+                </div>
+                <span class="transit-cat">Road Network</span>
+                <h2 class="transit-title">BEST Buses</h2>
+                <p class="transit-meta">Iconic Red Double-Deckers & Electric Fleet</p>
+                <p class="transit-desc">The Brihanmumbai Electric Supply and Transport (BEST) buses serve as the essential last-mile connectivity. Known for their iconic red color, the fleet is now transitioning into a sustainable electric future.</p>
+            </div>
+
+            <div class="col-lg-6 transit-card">
+                <div class="img-wrapper">
+                    <img src="https://media.istockphoto.com/id/458309371/photo/taxi-in-mumbai.jpg?s=612x612&w=0&k=20&c=71JSmk8WQ-Vyn4-NgGy5J0ZnQ09cb7NR_2zOqcBh1GM=" alt="Mumbai Taxi">
+                </div>
+                <span class="transit-cat">Classic Transit</span>
+                <h2 class="transit-title">Taxis & Auto Rickshaws</h2>
+                <p class="transit-meta">Black & Yellow (Kaali-Peeli)</p>
+                <p class="transit-desc">The ubiquitous black and yellow taxis in the island city and auto-rickshaws in the suburbs offer 24/7 personalized transit. They are as much a part of the city’s identity as the Gateway of India.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <h4 style="font-family: 'Playfair Display'; color: #fff; letter-spacing: 2px;">MUMBAI</h4>
+            <p class="small mt-3">© 2026 Mumbai Unveiled | Mapping the Lifeline of India</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

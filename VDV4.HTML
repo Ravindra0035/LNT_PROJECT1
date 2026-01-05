@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Support | Mumbai Unveiled</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #002347; 
+            --accent: #d4af37;  
+            --text-main: #1a1a1a;
+            --bg-soft: #f8f9fa;
+            --emergency-red: #d9534f;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        .navbar {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--primary) !important;
+            font-weight: 900;
+        }
+        .nav-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary) !important;
+        }
+
+        .contact-hero {
+            padding: 140px 0 60px;
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+        }
+        .contact-hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); color: var(--accent); }
+
+        .emergency-box {
+            border: 1px solid #eee;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .emergency-box:hover { border-color: var(--emergency-red); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .emergency-box i { color: var(--emergency-red); margin-bottom: 15px; }
+        .emergency-number { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+
+        .form-container {
+            background: var(--bg-soft);
+            padding: 50px;
+            border-radius: 4px;
+        }
+        .form-control {
+            border: none;
+            border-bottom: 2px solid #ddd;
+            border-radius: 0;
+            padding: 15px 0;
+            background: transparent;
+            margin-bottom: 30px;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: var(--accent);
+            background: transparent;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 450px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .form-container { padding: 30px 20px; }
+            .emergency-number { font-size: 1.2rem; }
+            .contact-hero { padding: 100px 0 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MUMBAI UNVEILED</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="font-size: 0.8rem;"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vdv1.html">Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV2.HTML">Landmarks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV3.HTML">Gastronomy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="VDV4.HTML">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="contact-hero">
+        <div class="container">
+            <h1 class="mb-3">Tourist Support</h1>
+            <p class="opacity-75 tracking-widest text-uppercase small">Safe, Seamless, and Accessible Mumbai</p>
+        </div>
+    </header>
+
+    <section class="container py-5 mt-5">
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="emergency-box">
+                    <i class="fa-solid fa-shield-halved fa-2x"></i>
+                    <p class="small text-uppercase mb-1">Police</p>
+                    <div class="emergency-number">100</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="emergency-box">
+                    <i class="fa-solid fa-truck-medical fa-2x"></i>
+                    <p class="small text-uppercase mb-1">Ambulance</p>
+                    <div class="emergency-number">102</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="emergency-box">
+                    <i class="fa-solid fa-person-dress fa-2x"></i>
+                    <p class="small text-uppercase mb-1">Women Help</p>
+                    <div class="emergency-number">1091</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="emergency-box">
+                    <i class="fa-solid fa-map-location-dot fa-2x"></i>
+                    <p class="small text-uppercase mb-1">Tourist Helpline</p>
+                    <div class="emergency-number">1363</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="form-container shadow-sm">
+                    <h2 class="mb-4">Plan Your Visit</h2>
+                    <p class="text-muted small mb-5">Have questions about heritage walks or local permits? Reach out to our tourism desk.</p>
+                    <form>
+                        <input type="text" class="form-control" placeholder="Full Name">
+                        <input type="email" class="form-control" placeholder="Email Address">
+                        <select class="form-control">
+                            <option selected disabled>Enquiry Type</option>
+                            <option>Guided Tours</option>
+                            <option>Transit Information</option>
+                            <option>Heritage Permits</option>
+                        </select>
+                        <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn-dark w-100 rounded-0 py-3 mt-3 shadow-sm">SEND ENQUIRY</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="mb-5">
+                    <h3 class="h4">MTDC Regional Office</h3>
+                    <p class="text-muted">Madam Cama Road, Nariman Point, <br> Mumbai, Maharashtra 400021</p>
+                    <hr>
+                    <div class="d-flex gap-4 mt-4">
+                        <div>
+                            <p class="small text-uppercase fw-bold mb-0">Email</p>
+                            <p class="text-primary">info@maharashtratourism.gov.in</p>
+                        </div>
+                        <div>
+                            <p class="small text-uppercase fw-bold mb-0">Hours</p>
+                            <p>Mon - Sat: 10:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container text-center">
+            <h4 style="font-family: 'Playfair Display'; color: #fff; letter-spacing: 2px;">MUMBAI</h4>
+            <p class="small mt-3">A part of the Incredible India 2026 Initiative.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
